@@ -34,7 +34,7 @@ spec:
           main:
             image:
               repository: docker.io/miniflux/miniflux
-              tag: 2.3.5-distroless
+              tag: 2.3.6-distroless
             ## Debug only, uncomment
             # command: ["sleep", "infinity"]
 
