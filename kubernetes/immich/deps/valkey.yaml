@@ -42,7 +42,7 @@ spec:
           main:
             image:
               repository: valkey/valkey
-              tag: 9.2.1-alpine
+              tag: 9.2.2-alpine
             args:
               - /config/valkey.conf
             resources:
