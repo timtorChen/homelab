@@ -12,7 +12,7 @@ spec:
         kind: HelmRepository
         name: rook-ceph
       chart: rook-ceph
-      version: v1.20.11
+      version: v1.21.4
   install:
     crds: CreateReplace
   upgrade:
