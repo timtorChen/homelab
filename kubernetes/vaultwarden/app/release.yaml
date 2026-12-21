@@ -42,7 +42,7 @@ spec:
           main:
             image:
               repository: ghcr.io/dani-garcia/vaultwarden
-              tag: 1.37.5-alpine
+              tag: 1.38.0-alpine
             ## Debug only, uncomment
             # command: ["sleep", "infinity"]
 
