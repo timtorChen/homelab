@@ -13,7 +13,7 @@ spec:
         namespace: grafana
         name: grafana-community
       chart: grafana
-      version: 15.5.4
+      version: 15.6.0
   interval: 1h
   maxHistory: 1
   values:
