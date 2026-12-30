@@ -108,26 +108,6 @@ spec:
         enableStatefulSetAutoDeletePVC: false
       resources: {}
 
-    ingress:
-      enabled: true
-      ingressClassName: nginx
-      annotations:
-        nginx.ingress.kubernetes.io/client-body-buffer-size: 100k
-      hosts:
-        - loki.timtor.dev
-      paths:
-        write:
-          - /api/prom/push
-          - /loki/api/v1/push
-        read:
-          - /api/prom/tail
-          - /loki/api/v1/tail
-          - /loki/api
-          - /api/prom/rules
-          - /loki/api/v1/rules
-          - /prometheus/api/v1/rules
-          - /prometheus/api/v1/alerts
-
     monitoring:
       serviceMonitor:
         enabled: true
