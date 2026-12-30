@@ -33,6 +33,8 @@ machine:
     image: ghcr.io/siderolabs/kubelet:v1.36.4
     defaultRuntimeSeccompProfileEnabled: true
     disableManifestsDirectory: true
+    clusterDNS:
+      - 10.96.0.10
   # -- Talos features
   features:
     rbac: true
