@@ -117,3 +117,11 @@ specs:
           - ports:
               - protocol: TCP
                 port: "3100"
+      - toEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: loki
+              app.kubernetes.io/component: write
+        toPorts:
+          - ports:
+              - protocol: TCP
+                port: "3100"
