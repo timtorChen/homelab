@@ -1,0 +1,76 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  namespace: loki
+  name: loki
+spec:
+  parentRefs:
+    - namespace: kube-system
+      name: cilium-default
+      sectionName: https
+  hostnames:
+    - loki.timtor.dev
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/prom/push
+        - path:
+            type: PathPrefix
+            value: /loki/api/v1/push
+      backendRefs:
+        - kind: Service
+          name: loki-write
+          port: 3100
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/prom/tail
+        - path:
+            type: PathPrefix
+            value: /loki/api/v1/tail
+        - path:
+            type: PathPrefix
+            value: /loki/api
+        - path:
+            type: PathPrefix
+            value: /api/prom/rules
+        - path:
+            type: PathPrefix
+            value: /loki/api/v1/rules
+        - path:
+            type: PathPrefix
+            value: /prometheus/api/v1/rules
+        - path:
+            type: PathPrefix
+            value: /prometheus/api/v1/alerts
+      backendRefs:
+        - kind: Service
+          name: loki-read
+          port: 3100
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  namespace: loki
+  name: loki-http-redirect
+spec:
+  parentRefs:
+    - namespace: kube-system
+      name: cilium-default
+      sectionName: http
+  hostnames:
+    - loki.timtor.dev
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301

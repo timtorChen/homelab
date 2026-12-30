@@ -9,4 +9,5 @@ resources:
   - app/secret.yaml
   - app/repo.yaml
   - app/release.yaml
+  - app/httproute.yaml
   - app/netpol.yaml

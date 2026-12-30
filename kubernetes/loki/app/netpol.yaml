@@ -39,6 +39,15 @@ specs:
                 port: "9095"
               - protocol: TCP
                 port: "7946"
+  # allow connection from cilium ingress
+  - endpointSelector: *self
+    ingress:
+      - fromEntities:
+          - ingress
+        toPorts:
+          - ports:
+              - protocol: TCP
+                port: "3100"
   # allow loki to rook-ceph rgw
   - endpointSelector: *self
     egress:
