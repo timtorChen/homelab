@@ -34,6 +34,8 @@ machine:
     image: ghcr.io/siderolabs/kubelet:v1.36.4
     defaultRuntimeSeccompProfileEnabled: true
     disableManifestsDirectory: true
+    clusterDNS:
+      - 10.96.0.10
   # -- Talos features
   features:
     rbac: true
@@ -143,8 +145,7 @@ cluster:
     extraArgs:
       bind-address: 0.0.0.0
   coreDNS:
-    # renovate: datasource=docker depName=registry.k8s.io/coredns/coredns
-    image: registry.k8s.io/coredns/coredns:v1.14.2
+    disabled: true
   # -- Extras
   extraManifests: []
   inlineManifests: []

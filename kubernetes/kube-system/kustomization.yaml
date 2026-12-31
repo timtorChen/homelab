@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://www.schemastore.org/kustomization.json
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cilium
+  - coredns
+  - metrics-server
+  - node-feature-discovery
+  - secrets-store-csi-driver
+  - secrets-store-csi-driver-provider-aws
+  - snapshot-controller

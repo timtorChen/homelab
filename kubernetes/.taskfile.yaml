@@ -55,6 +55,19 @@ tasks:
     cmds:
       - task: k8s:delete-unused-persistentvolume
 
+  init-coredns:
+    cmds:
+      - echo "Install CoreDNS on kube-system namespace"
+      - helm repo add coredns https://coredns.github.io/helm
+      - |
+          helm upgrade --install coredns coredns/coredns \
+          --namespace kube-system \
+          --version 1.50.10 \
+          --set isClusterService=true \
+          --set k8sAppLabelOverride=kube-dns \
+          --set replicaCount=2 \
+          --set service.name=kube-dns \
+          --set service.clusterIP=10.96.0.10
   init-cilium:
     cmds:
       - echo "Install Cilium on kube-system namespace"
