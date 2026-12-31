@@ -37,16 +37,6 @@
       ]
     },
     {
-      // coredns
-      "groupName": "coredns",
-      "separateMultipleMinor": true,
-      "semanticCommitScope": "core",
-      "addLabels": ["area/core"],
-      "matchFileNames": ["talos/**"],
-      "matchDatasources": ["docker"],
-      "matchPackagePatterns": ["registry.k8s.io/coredns/coredns"]
-    },
-    {
       // metrics-server - group
       "groupName": "metrics-server",
       "semanticCommitScope": "core",
