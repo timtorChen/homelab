@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
+      - uses: dprint/check@55ff67cb6b7a470bc648d6f898a8ab820d1bff05 # v2.8
